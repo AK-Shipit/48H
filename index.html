@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48H — Din landningssida, live på 48 timmar</title>
+  <meta name="description" content="Landningssidor för grundare med deadline. Byggda för hand i öppen kö, levererade på 48 timmar.">
+  <meta property="og:title" content="48H — Din landningssida, live på 48 timmar">
+  <meta property="og:description" content="Byggd för hand i öppen kö. Följ klockan tills sidan släpps.">
+  <meta name="theme-color" content="#0d0d0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0d0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff5b1f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Hoppa till innehållet</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="/" aria-label="48H, startsida">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span data-brand>48H</span>
+      </a>
+      <nav aria-label="Huvudmeny" class="nav__links">
+        <a href="#sa-funkar-det">Så funkar det</a>
+        <a href="#kon">Kön</a>
+        <a href="#pris">Pris</a>
+        <a href="#fragor">Frågor</a>
+      </nav>
+      <a class="btn btn--small" href="#kon">Se lediga platser</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Landningssidor för grundare med deadline</p>
+          <h1>Din landningssida.<br><span class="accent">Live på 48 timmar.</span></h1>
+          <p class="lead">Byggd för hand i en öppen kö. Du ser klockan ticka, stegen tändas och sidan växa fram, tills den släpps.</p>
+          <div class="hero__ctas">
+            <a class="btn" href="#kon">Se lediga platser</a>
+            <a class="btn btn--ghost" href="#sa-funkar-det">Så funkar det</a>
+          </div>
+          <ul class="facts" aria-label="I korthet">
+            <li><strong data-capacity>2</strong> platser i veckan</li>
+            <li><strong>Text</strong> ingår</li>
+            <li><strong>1</strong> revideringsrunda</li>
+          </ul>
+        </div>
+
+        <!-- LIVE CARD -->
+        <article class="live" aria-labelledby="live-title" data-live>
+          <div class="live__top">
+            <span class="pill pill--live" data-live-label><span class="pulse" aria-hidden="true"></span>Exempel</span>
+            <span class="live__meta mono" data-live-meta>Så ser ett pågående bygge ut</span>
+          </div>
+          <h2 class="live__name" id="live-title" data-live-name>Hemlig startup #07</h2>
+          <p class="clock mono" data-live-clock aria-live="off">31:12:08</p>
+          <p class="clock__label" data-live-clock-label>kvar till leverans</p>
+
+          <ol class="steps" data-steps aria-label="Byggets steg">
+            <li data-step="brief">Brief</li>
+            <li data-step="text">Text</li>
+            <li data-step="design">Design</li>
+            <li data-step="live">Live</li>
+          </ol>
+
+          <div class="preview" aria-hidden="true">
+            <div class="preview__bar"><span></span><span></span><span></span></div>
+            <div class="preview__frame" data-preview>
+              <div class="mock" data-mock>
+                <div class="mock__nav"><i></i><i></i><i></i></div>
+                <div class="mock__h1"></div>
+                <div class="mock__h1 mock__h1--short"></div>
+                <div class="mock__p"></div>
+                <div class="mock__btn"></div>
+                <div class="mock__cards"><i></i><i></i><i></i></div>
+              </div>
+              <img alt="" data-preview-img hidden>
+            </div>
+          </div>
+          <p class="live__foot mono" data-sharpen>Nästa skärpning om —</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="section" id="sa-funkar-det" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Så funkar det</p>
+          <h2 id="how-title">Fyra steg. Ett offentligt löfte.</h2>
+        </div>
+        <ol class="how">
+          <li>
+            <span class="how__n mono">01</span>
+            <h3>Brief</h3>
+            <p>Du fyller i ett kort formulär och vi tar ett samtal på 20 minuter. Klockan startar när allt material är inne.</p>
+          </li>
+          <li>
+            <span class="how__n mono">02</span>
+            <h3>Text</h3>
+            <p>Budskapet skrivs först. Vad ni gör, för vem och varför nu, utan tomma ord.</p>
+          </li>
+          <li>
+            <span class="how__n mono">03</span>
+            <h3>Design</h3>
+            <p>Egen typografi, färg och ett signaturelement som bara passar er. Ingen mall med utbytt logga.</p>
+          </li>
+          <li>
+            <span class="how__n mono">04</span>
+            <h3>Live</h3>
+            <p>Klockan når noll, sidan släpps och länken är din att dela. En revideringsrunda ingår.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- QUEUE -->
+    <section class="section section--alt" id="kon" aria-labelledby="queue-title">
+      <div class="wrap queue">
+        <div class="queue__main">
+          <div class="section__head">
+            <p class="eyebrow">Kön</p>
+            <h2 id="queue-title">Veckans platser</h2>
+            <p class="muted">Ett bygge i taget. Varje plats startar på en fast tid.</p>
+          </div>
+          <ul class="slots" data-slots>
+            <li class="slot slot--empty">Laddar platser…</li>
+          </ul>
+        </div>
+        <aside class="drop" aria-labelledby="drop-title">
+          <p class="eyebrow">Nästa släpp</p>
+          <h3 id="drop-title" data-drop-label>Nya platser släpps söndag 20:00</h3>
+          <p class="drop__clock mono" data-drop-clock>—</p>
+          <a class="btn btn--ghost btn--block" data-notify hidden>Påminn mig</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INCLUDED -->
+    <section class="section" aria-labelledby="incl-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Vad du får</p>
+          <h2 id="incl-title">En sida. Gjord ordentligt.</h2>
+        </div>
+        <div class="incl">
+          <div>
+            <h3>Ingår</h3>
+            <ul class="list list--yes">
+              <li>Landningssida: hero, problem, lösning, socialt bevis och CTA</li>
+              <li>Texten, skriven utifrån er brief</li>
+              <li>Egen riktning: typsnitt, färg och visuellt grepp</li>
+              <li>Fungerar på mobil, med titel, beskrivning och delningsbild</li>
+              <li>Formulär eller CTA-koppling, till exempel väntelista eller bokning</li>
+              <li>En revideringsrunda inom 48 timmar efter leverans</li>
+              <li>Överlämning till ert eget konto</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Ingår inte</h3>
+            <ul class="list list--no">
+              <li>Flera sidor, blogg, webbshop eller inloggning</li>
+              <li>Logotyp och varumärkesarbete</li>
+              <li>Fotografering</li>
+              <li>Ändringar efter revideringsrundan</li>
+              <li>Hosting och domän, som ni har på ert eget konto</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICE -->
+    <section class="section section--alt" id="pris" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Pris</p>
+          <h2 id="price-title">Fast pris. Fast tid.</h2>
+        </div>
+        <div class="prices">
+          <article class="price">
+            <h3>Standard</h3>
+            <p class="price__time mono">48 h</p>
+            <p class="price__amount" data-price-standard>12 000 kr</p>
+            <p class="muted" data-price-note>exkl. moms</p>
+            <a class="btn btn--ghost btn--block" href="#kon">Välj plats</a>
+          </article>
+          <article class="price price--hi">
+            <h3>Express</h3>
+            <p class="price__time mono">24 h</p>
+            <p class="price__amount" data-price-express>+ 5 000 kr</p>
+            <p class="muted">Förtur i kön</p>
+            <a class="btn btn--block" href="#kon">Välj plats</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="section" id="arkiv" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Arkiv</p>
+          <h2 id="archive-title">Levererat</h2>
+        </div>
+        <ul class="archive" data-archive>
+          <li class="archive__empty">Arkivet är tomt än så länge. Varje levererad sida hamnar här med sin exakta leveranstid.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="fragor" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <div class="section__head">
+          <p class="eyebrow">Frågor</p>
+          <h2 id="faq-title">Klockans regler</h2>
+        </div>
+        <div class="faq__list">
+          <details>
+            <summary>När startar klockan?</summary>
+            <p>När betalningen är inne, briefen är gjord och allt material har kommit: logga, bilder och kontaktuppgifter. Innan dess står det "Väntar på material" på sidan.</p>
+          </details>
+          <details>
+            <summary>Kan klockan pausas?</summary>
+            <p>Ja, om bygget behöver ett svar från er för att kunna fortsätta. Pausen syns på sidan. Revideringsrundan räknas inte in i leveranstiden.</p>
+          </details>
+          <details>
+            <summary>Måste vi synas publikt?</summary>
+            <p>Nej. Ni kan köra som "Hemlig startup" och då visas bara kodnamn, klocka och steg. Ingen förhandsbild visas utan ert godkännande.</p>
+          </details>
+          <details>
+            <summary>Vad behöver vi ha klart innan?</summary>
+            <p>Vad ni gör, för vem och vad besökaren ska göra. Logga och bilder om ni har. Resten tar vi i briefen.</p>
+          </details>
+          <details>
+            <summary>Vem äger sidan efteråt?</summary>
+            <p>Ni. Den lämnas över till ert eget konto, så att ni kan ändra texter själva utan att gå via oss.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="brand"><span class="brand__dot" aria-hidden="true"></span><span data-brand>48H</span></span>
+      <a data-email-link hidden></a>
+      <span class="muted">© <span data-year>2026</span></span>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
