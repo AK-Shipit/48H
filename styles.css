@@ -290,6 +290,40 @@ h2 .serif { font-size: 1.08em; }
 .stage[data-stage="2"] .site { filter: blur(var(--sb, 4px)); }
 .stage[data-stage="0"] .site, .stage[data-stage="1"] .site { filter: none; }
 
+/* Glöd — premiumdetaljer */
+.ws__logo b sup { font-family: var(--mono); font-size: 10px; vertical-align: top; margin-left: 2px; }
+.ws__links { align-items: center; }
+.ws__lang { font-size: 12px; letter-spacing: .08em; opacity: .75; }
+.ws__lang i { font-style: normal; opacity: .5; }
+.ws__cart { display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border: 1px solid rgba(246, 236, 234, .28); border-radius: 999px; backdrop-filter: blur(8px); }
+.ws__cart b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f6ecea; color: #160202; font-size: 12px; font-weight: 700; }
+.ws__embers { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1s ease; }
+.ws__embers i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffb199; box-shadow: 0 0 8px 2px rgba(255, 90, 60, .8); }
+.ws__embers i:nth-child(1) { left: 210px; top: 140px; } .ws__embers i:nth-child(2) { left: 300px; top: 300px; width: 3px; height: 3px; }
+.ws__embers i:nth-child(3) { left: 420px; top: 90px; width: 2px; height: 2px; } .ws__embers i:nth-child(4) { left: 640px; top: 70px; }
+.ws__embers i:nth-child(5) { left: 860px; top: 120px; width: 3px; height: 3px; } .ws__embers i:nth-child(6) { left: 1010px; top: 240px; }
+.ws__embers i:nth-child(7) { left: 1100px; top: 150px; width: 2px; height: 2px; } .ws__embers i:nth-child(8) { left: 560px; top: 330px; width: 2px; height: 2px; }
+.ws__embers i:nth-child(9) { left: 760px; top: 300px; width: 3px; height: 3px; } .ws__embers i:nth-child(10) { left: 160px; top: 260px; width: 2px; height: 2px; }
+.ws__embers i:nth-child(11) { left: 950px; top: 60px; width: 2px; height: 2px; } .ws__embers i:nth-child(12) { left: 700px; top: 200px; width: 2px; height: 2px; opacity: .6; }
+.ws__side { position: absolute; left: 22px; top: 230px; z-index: 4; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(246, 236, 234, .55); }
+.ws__cue { position: absolute; left: 50%; top: 372px; transform: translateX(-50%); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: rgba(246, 236, 234, .7); }
+.ws__cue i { width: 1px; height: 28px; background: linear-gradient(rgba(246, 236, 234, .8), transparent); }
+.ws__live i { display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: #ff5a47; box-shadow: 0 0 0 4px rgba(255, 90, 71, .2); vertical-align: 1px; }
+.ws__h sup { font-size: 16px; letter-spacing: .04em; vertical-align: top; margin-left: 10px; position: relative; top: 14px; color: rgba(246, 236, 234, .6); }
+.ws__rule { position: absolute; left: 56px; right: 56px; top: 618px; height: 1px; z-index: 4; background: linear-gradient(90deg, rgba(246, 236, 234, .35), rgba(246, 236, 234, .08)); }
+.ws__card { border: 1px solid rgba(246, 236, 234, .1); }
+.ws__ci { position: absolute; left: 12px; top: 10px; z-index: 2; font-size: 11px; letter-spacing: .08em; color: rgba(246, 236, 234, .85); }
+.ws__roast { position: absolute; right: 12px; top: 13px; z-index: 2; display: flex; gap: 3px; }
+.ws__roast i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(246, 236, 234, .7); }
+.ws__roast i.on { background: #ff6a5c; border-color: #ff6a5c; }
+.ws__cl small { display: block; }
+.ws-m__top { display: flex; justify-content: space-between; align-items: center; }
+.ws-m__burger { width: 12px; height: 6px; border-top: 1px solid #f6ecea; border-bottom: 1px solid #f6ecea; }
+/* stage gating for premium bits */
+.stage[data-stage="2"] .ws__embers, .stage[data-stage="3"] .ws__embers { opacity: 1; }
+.stage[data-stage="0"] .ws__cart, .stage[data-stage="0"] .ws__roast, .stage[data-stage="1"] .ws__roast, .stage[data-stage="0"] .ws__rule, .stage[data-stage="0"] .ws__cue i { opacity: .15; }
+.stage[data-stage="0"] .ws__cart b, .stage[data-stage="0"] .ws__live i { background: #2b2222; box-shadow: none; }
+
 /* SECTIONS */
 .section { position: relative; padding: 140px 0; isolation: isolate; }
 .section > .wrap { z-index: 1; }
