@@ -403,7 +403,7 @@
     }
     if (card) {
       $("[data-intro-was]").textContent = (cfg.prices && cfg.prices.standard) || "20 000 kr";
-      $("[data-intro-left]").textContent = left + " av " + it.total + " kvar till lanseringspris";
+      $("[data-intro-left]").textContent = left + " av " + it.total + " kvar till lanseringspris, mot att sidan får visas som case";
       $("[data-price-standard]").textContent = it.price;
       card.hidden = false;
     }
