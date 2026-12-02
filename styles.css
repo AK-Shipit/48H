@@ -550,7 +550,7 @@ details[open] summary::after { transform: rotate(45deg); }
 details p { padding: 0 0 26px; color: var(--muted); max-width: 60ch; }
 
 /* FINAL */
-.final { --dial: min(760px, 92vw, calc(100vh - 150px)); --dial: min(760px, 92vw, calc(100svh - 150px)); position: relative; min-height: calc(var(--dial) + 140px); display: grid; place-items: center; padding: 70px 0; text-align: center; isolation: isolate; overflow: hidden; }
+.final { --dial: min(940px, 97vw, calc(100vh - 92px)); --dial: min(940px, 97vw, calc(100svh - 92px)); position: relative; min-height: calc(var(--dial) + 100px); display: grid; place-items: center; padding: 70px 0; text-align: center; isolation: isolate; overflow: hidden; }
 .final__inner { width: 100%; }
 .final__inner { z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 40px; }
 .final h2 { display: flex; flex-direction: column; font-size: clamp(44px, 6.6vw, 100px); }
