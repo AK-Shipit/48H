@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315100c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff6a2b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -172,28 +172,115 @@
           </ol>
 
           <figure class="directions">
-            <div class="dir dir--a" aria-hidden="true">
-              <span class="dir__label mono">Redaktionell</span>
-              <div class="dir__nav"><b></b><i></i><i></i></div>
-              <p class="dir__h">Ritat för hand,<br><em>levererat i tid.</em></p>
-              <span class="dir__btn">Läs mer</span>
-              <i class="dir__shape"></i>
+            <!-- A: Redaktionell (påhittat exempel) -->
+            <div class="shot shot--wide">
+              <div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__tag mono">Exempel · Redaktionell</span></div>
+              <div class="shot__view" data-mini-frame>
+                <div class="mini mA" aria-hidden="true">
+                  <div class="mA__ann">Fri frakt över 600 kr <span>·</span> Ny kollektion: Höstglasyr</div>
+                  <div class="mA__nav">
+                    <span class="mA__logo">Märta <em>&amp;</em> Ek</span>
+                    <span class="mA__links"><span>Kollektion</span><span>Ateljén</span><span>Journal</span><span>Besök oss</span></span>
+                    <span class="mA__util"><span>Sök</span><span>Varukorg (2)</span></span>
+                  </div>
+                  <div class="mA__hero">
+                    <div class="mA__copy">
+                      <p class="mA__eyebrow">Höst 2026 · Handdrejat i Gnesta</p>
+                      <p class="mA__h">Keramik formad för hand, <em>gjord för vardagen.</em></p>
+                      <p class="mA__p">Varje skål drejas, glaseras och bränns i vår ateljé. Inga två blir exakt lika, och det är meningen.</p>
+                      <p class="mA__ctas"><span class="mA__btn">Se kollektionen &nbsp;→</span><span class="mA__link">Boka ateljébesök</span></p>
+                      <p class="mA__feats"><span><i></i>Tål diskmaskin</span><span><i></i>Bränd i 1 280 °C</span><span><i></i>Lagning på livstid</span></p>
+                    </div>
+                    <div class="mA__art">
+                      <div class="mA__arch">
+                        <i class="mA__sun"></i>
+                        <i class="mA__vase"></i><i class="mA__bowl"></i><i class="mA__table"></i>
+                      </div>
+                      <div class="mA__card">
+                        <span class="mA__thumb"></span>
+                        <span class="mA__cardtxt"><b>Skål Ödmark</b><small>Höstglasyr · 18 cm</small></span>
+                        <span class="mA__price">395 kr</span>
+                        <span class="mA__sw"><i></i><i></i><i></i></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="dir dir--b" aria-hidden="true">
-              <span class="dir__label mono">Teknisk</span>
-              <div class="dir__nav"><b></b><i></i><i></i></div>
-              <p class="dir__h">Infrastruktur<br>som bara funkar_</p>
-              <span class="dir__btn">$ kom igång</span>
-              <i class="dir__shape"></i>
+
+            <!-- B: Teknisk (påhittat exempel) -->
+            <div class="shot">
+              <div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__tag mono">Exempel · Teknisk</span></div>
+              <div class="shot__view" data-mini-frame>
+                <div class="mini mB" aria-hidden="true">
+                  <div class="mB__grid"></div>
+                  <div class="mB__nav">
+                    <span class="mB__logo"><i></i>driftlab</span>
+                    <span class="mB__links"><span>Produkt</span><span>Dokumentation</span><span>Priser</span><span>Kundcase</span><span>Changelog</span></span>
+                    <span class="mB__util"><span>Logga in</span><span class="mB__btn mB__btn--sm">Starta gratis</span></span>
+                  </div>
+                  <div class="mB__hero">
+                    <p class="mB__chip"><b>Nytt</b> Edge-regioner i Stockholm &nbsp;→</p>
+                    <p class="mB__h">Deploya på sekunder.<br><span>Sov på natten.</span></p>
+                    <p class="mB__p">Driftlab bygger, skalar och övervakar era tjänster i 14 regioner. Ni skriver koden, vi tar hand om resten.</p>
+                    <p class="mB__ctas"><span class="mB__btn">Starta gratis</span><span class="mB__cmd">$ npx driftlab init <i></i></span></p>
+                  </div>
+                  <div class="mB__term">
+                    <div class="mB__termbar"><span><i></i><i></i><i></i></span><b>deploy — zsh</b></div>
+                    <pre class="mB__code"><span class="c-m">~/api</span> <span class="c-l">$</span> driftlab deploy --prod
+<span class="c-g">✓</span> Beroenden installerade        <span class="c-m">2,1 s</span>
+<span class="c-g">✓</span> Bygget klart                  <span class="c-m">8,2 s</span>
+<span class="c-g">✓</span> 14 regioner uppdaterade       <span class="c-m">3,4 s</span>
+<span class="c-l">→</span> <u>https://api.dittbolag.se</u>  <span class="c-tag">LIVE</span></pre>
+                  </div>
+                  <div class="mB__stats">
+                    <div><small>p95-latens</small><b>38 ms</b><svg viewBox="0 0 120 30"><polyline points="0,22 15,18 30,20 45,12 60,14 75,8 90,10 105,6 120,7"/></svg></div>
+                    <div><small>Upptid</small><b>99,99 %</b><span class="mB__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="dir dir--c" aria-hidden="true">
-              <span class="dir__label mono">Lekfull</span>
-              <div class="dir__nav"><b></b><i></i><i></i></div>
-              <p class="dir__h">Hej, mindre<br>krångel!</p>
-              <span class="dir__btn">Testa gratis</span>
-              <i class="dir__shape"></i>
+
+            <!-- C: Lekfull (påhittat exempel) -->
+            <div class="shot">
+              <div class="shot__bar"><span class="shot__dots"><i></i><i></i><i></i></span><span class="shot__tag mono">Exempel · Lekfull</span></div>
+              <div class="shot__view" data-mini-frame>
+                <div class="mini mC" aria-hidden="true">
+                  <i class="mC__blob mC__blob--y"></i><i class="mC__blob mC__blob--p"></i>
+                  <div class="mC__nav">
+                    <span class="mC__logo"><i></i>hej budget</span>
+                    <span class="mC__links"><span>Så funkar det</span><span>För studenter</span><span>Säkerhet</span></span>
+                    <span class="mC__btn mC__btn--sm">Ladda ner</span>
+                  </div>
+                  <div class="mC__hero">
+                    <div class="mC__copy">
+                      <span class="mC__sticker">Gratis för studenter</span>
+                      <p class="mC__h">Hej, mindre krångel!</p>
+                      <p class="mC__p">Appen som delar hyran, påminner om räkningar och sparar det som blir över. Automatiskt.</p>
+                      <p class="mC__ctas"><span class="mC__btn mC__btn--dark">Ladda ner appen</span><span class="mC__link">Se hur det funkar</span></p>
+                      <p class="mC__chips"><span>Delar räkningar</span><span>Sparar åt dig</span><span>Inga avgifter</span></p>
+                    </div>
+                    <div class="mC__phone">
+                      <div class="mC__screen">
+                        <p class="mC__month">December <span>●●</span></p>
+                        <p class="mC__amt">4 280 kr</p>
+                        <p class="mC__left">kvar att leva på</p>
+                        <span class="mC__prog"><i></i></span>
+                        <ul class="mC__rows">
+                          <li><i style="background:#ff5fa2"></i>Hyra, delad<b>3 450 kr</b></li>
+                          <li><i style="background:#ffb800"></i>Mat<b>1 120 kr</b></li>
+                          <li><i style="background:#1d24c9"></i>Gymkort<b>299 kr</b></li>
+                          <li><i style="background:#2bc48a"></i>Sparande<b>+ 500 kr</b></li>
+                        </ul>
+                        <span class="mC__action">Flytta 200 kr till sparande</span>
+                      </div>
+                    </div>
+                    <div class="mC__toast"><i></i><span><b>Emma betalade sin del</b><small>Hyran för december är klar</small></span></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <figcaption class="muted">Tre exempel på riktningar. Samma tjänst, helt olika uttryck.</figcaption>
+            <figcaption class="muted">Tre påhittade exempel på riktningar. Samma tjänst, helt olika uttryck.</figcaption>
           </figure>
         </div>
         <p class="unique__note">Inte nöjd med riktningen? En revideringsrunda ingår alltid.</p>

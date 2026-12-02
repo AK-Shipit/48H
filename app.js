@@ -341,6 +341,22 @@
     window.addEventListener("resize", onScroll);
   }
 
+
+  // ---------- example mockups: render at 1280px, scale to frame ----------
+  function initMinis() {
+    var frames = $$("[data-mini-frame]");
+    if (!frames.length) return;
+    function fit() {
+      frames.forEach(function (f) {
+        var m = f.firstElementChild;
+        if (m) m.style.setProperty("--s", (f.clientWidth / 1280).toFixed(4));
+      });
+    }
+    fit();
+    if (window.ResizeObserver) { var ro = new ResizeObserver(fit); frames.forEach(function (f) { ro.observe(f); }); }
+    else window.addEventListener("resize", fit);
+  }
+
   // ---------- config-driven text ----------
   function applyConfig(cfg) {
     if (cfg.brand) {
@@ -372,6 +388,7 @@
   initLoader();
   initNav();
   initStory();
+  initMinis();
 
   fetch("/status.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
