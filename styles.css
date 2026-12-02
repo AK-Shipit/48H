@@ -241,7 +241,7 @@ h2 .serif { font-size: 1.08em; }
 .ws::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .28; mix-blend-mode: overlay; pointer-events: none; z-index: 6; }
 .ws .tx { transition: color .5s ease, background .5s ease, opacity .5s ease; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .ws__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; background: radial-gradient(62% 58% at 50% 26%, #ff2a1f 0%, #c40a0a 26%, #5c0303 55%, #160202 80%, #0b0606 100%); }
-.ws__smoke { position: absolute; left: 0; right: 0; top: 300px; height: 504px; opacity: 0; transition: opacity .9s ease; background: radial-gradient(45% 40% at 50% 18%, rgba(11, 4, 4, .9), transparent 70%), linear-gradient(180deg, transparent 0%, rgba(11, 4, 4, .72) 26%, #0b0606 58%); z-index: 2; }
+.ws__smoke { position: absolute; left: 0; right: 0; top: 180px; height: 624px; opacity: 0; transition: opacity .9s ease; background: linear-gradient(180deg, rgba(11, 4, 4, 0) 0%, rgba(11, 4, 4, .35) 22%, rgba(11, 4, 4, .78) 42%, #0b0606 62%); z-index: 2; }
 .ws__nav { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 4; }
 .ws__nav::before { content: ""; position: absolute; left: -40px; right: -40px; top: -26px; height: 104px; z-index: -1; background: linear-gradient(180deg, rgba(11, 6, 6, .92) 0%, rgba(11, 6, 6, .7) 55%, rgba(11, 6, 6, 0) 100%); }
 .ws__logo { display: flex; flex-direction: column; line-height: .9; }
