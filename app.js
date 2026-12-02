@@ -417,6 +417,122 @@
     }
   }
 
+
+  // ---------- birds: free flight, random landings on the truck ----------
+  function initBirds() {
+    var svg = $(".queue");
+    if (!svg) return;
+    var els = $$(".bird", svg);
+    if (!els.length) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var spots = [[56, 44.5], [106, 44.5], [20, 78.5], [158, 78.5]];
+    var taken = {};
+    var R = Math.random;
+    var birds = els.map(function (el, i) {
+      return {
+        el: el, fly: $(".bird__fly", el), perch: $(".bird__perch", el),
+        wn: $(".bird__wn", el), wf: $(".bird__wf", el), head: $(".bird__head", el),
+        x: 260 + i * 140, y: -18 - i * 10, vx: i ? -40 : 40, vy: 0,
+        th: i * 2.6, om: 0.26 + i * 0.05, dir: 1, mode: "fly",
+        timer: 3 + R() * 3 + i * 6, spot: null, phase: R() * 6, peckT: 0, peck: 0, tk: 0
+      };
+    });
+
+    function draw(b) {
+      b.el.setAttribute("transform", "translate(" + b.x.toFixed(2) + " " + b.y.toFixed(2) + ") scale(" + (b.dir * 1.15).toFixed(2) + " 1.15)");
+    }
+    function setPerched(b, on) {
+      b.fly.style.display = on ? "none" : "";
+      b.perch.style.display = on ? "" : "none";
+    }
+    if (reduce) {
+      birds.forEach(function (b, i) { var s = spots[i]; b.x = s[0]; b.y = s[1]; setPerched(b, true); draw(b); });
+      return;
+    }
+
+    var running = true, last = 0, t = 0;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        running = en[0].isIntersecting;
+        if (running) { last = 0; requestAnimationFrame(tick); }
+      }).observe(svg);
+    }
+
+    function orbit(b) {
+      return [330 + 290 * Math.cos(b.th), -6 + 22 * Math.sin(2 * b.th) + 8 * Math.sin(t * 0.6 + b.om * 9)];
+    }
+
+    function step(b, dt) {
+      b.timer -= dt;
+      if (b.mode === "perch") {
+        b.peckT -= dt;
+        if (b.peckT <= 0) { b.peck = 1; b.peckT = 0.8 + R() * 1.8; if (R() < 0.35) b.dir *= -1; }
+        b.peck = Math.max(0, b.peck - dt * 3.2);
+        var a = Math.sin(b.peck * Math.PI) * 28;
+        b.head.setAttribute("transform", "rotate(" + a.toFixed(1) + " 4 -7)");
+        if (b.timer <= 0) {
+          b.mode = "takeoff"; delete taken[b.spot]; b.spot = null; b.tk = 0;
+          b.vx = b.dir * (35 + R() * 20); b.vy = -70 - R() * 20;
+          b.th = Math.atan2(0, b.x - 330) + (b.dir > 0 ? 0.4 : -0.4);
+          b.timer = 7 + R() * 10;
+          setPerched(b, false);
+        }
+        draw(b);
+        return;
+      }
+
+      var tx, ty, maxV, k;
+      b.th += b.om * dt * (1 + 0.25 * Math.sin(t * 0.3 + b.phase));
+      if (b.mode === "fly") {
+        var o = orbit(b); tx = o[0]; ty = o[1]; maxV = 105; k = 1.6;
+        if (b.timer <= 0) {
+          var free = [0, 1, 2, 3].filter(function (s) { return !taken[s]; });
+          if (free.length && R() < 0.85) {
+            b.spot = free[Math.floor(R() * free.length)]; taken[b.spot] = true; b.mode = "land";
+          } else b.timer = 3 + R() * 4;
+        }
+      } else if (b.mode === "takeoff") {
+        b.tk += dt;
+        var o2 = orbit(b); tx = o2[0]; ty = o2[1] - 20; maxV = 115; k = 1.2;
+        if (b.tk > 1.4) b.mode = "fly";
+      } else {
+        tx = spots[b.spot][0]; ty = spots[b.spot][1];
+        var dd = Math.hypot(tx - b.x, ty - b.y);
+        maxV = Math.min(110, 16 + dd * 1.9); k = 3.2;
+        if (dd < 1.4 && Math.hypot(b.vx, b.vy) < 26) {
+          b.mode = "perch"; b.x = tx; b.y = ty; b.vx = b.vy = 0;
+          b.timer = 2.6 + R() * 4.5; b.peckT = 0.6; setPerched(b, true);
+          draw(b); return;
+        }
+      }
+      var dx = tx - b.x, dy = ty - b.y, d = Math.hypot(dx, dy) || 1;
+      var dvx = dx / d * maxV, dvy = dy / d * maxV;
+      var f = Math.min(1, k * dt);
+      b.vx += (dvx - b.vx) * f; b.vy += (dvy - b.vy) * f;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (Math.abs(b.vx) > 6) b.dir = b.vx > 0 ? 1 : -1;
+
+      // wings: power strokes when climbing or braking, glides now and then
+      var landing = b.mode === "land" && Math.hypot(dx, dy) < 40;
+      var glide = !landing && b.vy > -8 && Math.sin(t * 0.45 + b.phase) > 0.55;
+      var freq = landing ? 9 : (b.vy < -15 ? 19 : 15);
+      b.phase += freq * dt;
+      var ang = glide ? 14 + 3 * Math.sin(t * 2 + b.phase * 0.1) : (landing ? 22 + 34 * Math.sin(b.phase) : 12 + 38 * Math.sin(b.phase));
+      b.wn.setAttribute("transform", "rotate(" + (-ang).toFixed(1) + " 0 -8)");
+      b.wf.setAttribute("transform", "rotate(" + (-ang * 0.82 + 5).toFixed(1) + " 1 -8)");
+      draw(b);
+    }
+
+    function tick(ts) {
+      if (!running) return;
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+      last = ts; t += dt;
+      birds.forEach(function (b) { step(b, dt); });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   // ---------- config-driven text ----------
   function applyConfig(cfg) {
     if (cfg.brand) {
@@ -453,6 +569,7 @@
   initNav();
   initStory();
   initMinis();
+  initBirds();
 
   fetch("/status.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
