@@ -270,7 +270,7 @@ h2 .serif { font-size: 1.08em; }
 .mA__nav { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; gap: 28px; align-items: center; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #bdbdb8; z-index: 2; }
 .mA__nav b { margin-right: auto; color: #fff; font-family: "Anton", sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .04em; }
 .mA__navhot { color: #070707; background: #d7ff3a; padding: 6px 12px; }
-.mA__name { position: absolute; left: 34px; top: 78px; z-index: 1; font-family: "Doto", var(--mono); font-weight: 900; font-size: 232px; line-height: .86; letter-spacing: -0.02em; color: #e9e9e6; }
+.mA__name { position: absolute; left: 34px; top: 78px; z-index: 1; font-family: "Doto", var(--mono); font-weight: 900; font-variation-settings: "ROND" 100; font-size: 232px; line-height: .86; letter-spacing: -0.02em; color: #e9e9e6; }
 .mA__idx { position: absolute; right: 40px; top: 50%; writing-mode: vertical-rl; font-size: 12px; letter-spacing: .2em; color: #8b8b86; z-index: 2; }
 .mA__foot { position: absolute; left: 40px; right: 40px; bottom: 36px; display: grid; grid-template-columns: 260px 250px 330px 1fr; gap: 34px; align-items: end; z-index: 2; }
 .mA__tag { font-family: "Anton", sans-serif; font-size: 38px; line-height: .98; text-transform: uppercase; color: #fff; }
@@ -308,7 +308,7 @@ h2 .serif { font-size: 1.08em; }
 .mC__dot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #d7ff3a; color: #0b0b0b; font-weight: 700; font-size: 22px; box-shadow: 0 0 0 8px #0b0b0b; }
 .mC__flav { margin: 22px -26px 0 !important; padding: 12px 0; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; font-size: 34px; font-weight: 500; letter-spacing: -0.04em; white-space: nowrap; }
 .mC__small { margin-top: 18px !important; font-size: 13px; line-height: 1.5; color: #a8a8a8; max-width: 26em; }
-.mC__can2 { position: absolute; left: 26px; right: 26px; bottom: 60px; width: calc(100% - 52px); height: 200px; object-fit: cover; border-radius: 4px; }
+.mC__can2 { position: absolute; left: 26px; right: 26px; bottom: 60px; width: calc(100% - 52px); height: 200px; object-fit: cover; object-position: 50% 45%; border-radius: 4px; background: #f3f2ef; }
 .mC__p2 { left: 640px; top: 120px; width: 480px; height: 760px; }
 .mC__hero { width: 100%; height: 290px; object-fit: cover; display: block; }
 .mC__h2 { margin: 22px 24px 0 !important; font-size: 34px; font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; }
