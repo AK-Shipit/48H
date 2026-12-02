@@ -419,6 +419,112 @@
 
 
 
+
+  // ---------- shared: what is the real clock counting to? ----------
+  function clockTarget(cfg) {
+    var now = Date.now(), b = cfg.activeBuild;
+    if (b && !b.waitingForMaterial) {
+      var st = new Date(b.start).getTime(), end = st + (b.hours || 48) * 3600000;
+      if (st <= now && end > now) return { mode: "build", start: st, end: end, hours: b.hours || 48, label: "Levereras om" };
+    }
+    var next = (cfg.slots || []).map(function (s) { return new Date(s.start).getTime(); })
+      .filter(function (t) { return t > now; }).sort(function (a, c) { return a - c; })[0];
+    if (next) return { mode: "next", end: next, label: "Nästa bygge startar om" };
+    var drop = cfg.drop || { weekday: 0, time: "20:00" };
+    var ts = nextWeekly(drop.weekday, drop.time);
+    return ts ? { mode: "drop", end: ts, label: "Nya platser släpps om" } : null;
+  }
+
+  // ---------- hero: LED countdown with seven-segment digits ----------
+  var SEG = { 0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg", 5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg" };
+  function segPolys() {
+    var t = 6.4, g = 1.1, x0 = 3, x1 = 35, y0 = 3, ym = 33, y1 = 63;
+    function h(y) { var a = x0 + g, b = x1 - g; return [a + t / 2, y, a + t, y - t / 2, b - t, y - t / 2, b - t / 2, y, b - t, y + t / 2, a + t, y + t / 2]; }
+    function v(x, ya, yb) { var a = ya + g, b = yb - g; return [x, a + t / 2, x + t / 2, a + t, x + t / 2, b - t, x, b - t / 2, x - t / 2, b - t, x - t / 2, a + t]; }
+    return { a: h(y0), g: h(ym), d: h(y1), f: v(x0, y0, ym), b: v(x1, y0, ym), e: v(x0, ym, y1), c: v(x1, ym, y1) };
+  }
+  function initLed(cfg) {
+    var box = $("[data-led]");
+    if (!box) return;
+    var svg = $("[data-led-digits]"), label = $("[data-led-label]"), screen = $("[data-led-screen]");
+    var NS = "http://www.w3.org/2000/svg", P = segPolys(), digits = [], layoutKey = "";
+    function el(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+    function layout(hLen) {
+      svg.textContent = ""; digits = [];
+      var x = 0, groups = [[hLen, "tim"], [2, "min"], [2, "sek"]];
+      groups.forEach(function (gr, gi) {
+        var gx = x;
+        for (var i = 0; i < gr[0]; i++) {
+          var gEl = el("g", { transform: "translate(" + x + " 0) skewX(-7)" }), segs = {};
+          "abcdefg".split("").forEach(function (k) { var p = el("polygon", { "class": "s", points: P[k].join(" ") }); gEl.appendChild(p); segs[k] = p; });
+          svg.appendChild(gEl); digits.push({ segs: segs, ch: null }); x += 46;
+        }
+        var u = el("text", { "class": "led__unit", x: gx + (x - gx - 8) / 2, y: 84, "text-anchor": "middle" }); u.textContent = gr[1]; svg.appendChild(u);
+        if (gi < 2) { svg.appendChild(el("circle", { "class": "led__colon", cx: x + 4, cy: 21, r: 3.6 })); svg.appendChild(el("circle", { "class": "led__colon", cx: x + 1, cy: 45, r: 3.6 })); x += 22; }
+      });
+      svg.setAttribute("viewBox", "-6 -4 " + (x + 2) + " 92");
+    }
+    var target = null, lastMin = -1;
+    function tick() {
+      if (!target || target.end <= Date.now()) target = clockTarget(cfg);
+      if (!target) { box.hidden = true; return; }
+      box.hidden = false;
+      var left = Math.max(0, Math.floor((target.end - Date.now()) / 1000));
+      var hh = Math.floor(left / 3600), mm = Math.floor(left / 60) % 60, ss = left % 60;
+      var str = (hh < 10 ? "0" : "") + hh + pad(mm) + pad(ss);
+      var key = String(str.length - 4) + target.mode;
+      if (key !== layoutKey) { layoutKey = key; layout(str.length - 4); label.textContent = target.label; }
+      digits.forEach(function (d, i) {
+        var ch = str[i]; if (ch === d.ch) return; d.ch = ch;
+        var on = SEG[ch];
+        for (var k in d.segs) d.segs[k].classList.toggle("on", on.indexOf(k) >= 0);
+      });
+      if (mm !== lastMin) {
+        lastMin = mm;
+        screen.setAttribute("aria-label", target.label + " " + hh + " timmar och " + mm + " minuter");
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    var nav = $("[data-nav-status]");
+    if (nav && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { nav.classList.toggle("is-tucked", en[0].isIntersecting); }, { rootMargin: "-80px 0px 0px 0px" }).observe(box);
+    }
+  }
+
+  // ---------- final: blurred 48-hour dial ----------
+  function initDial(cfg) {
+    var final = $(".final"), dial = $(".dial");
+    if (!final || !dial) return;
+    var hH = $("[data-dial-h]"), hM = $("[data-dial-m]"), hS = $("[data-dial-s]"), arc = $("[data-dial-arc]");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function setSecond() {
+      var d = new Date(), sec = d.getSeconds() + d.getMilliseconds() / 1000;
+      if (reduce) hS.style.transform = "rotate(" + (sec * 6).toFixed(1) + "deg)";
+      else { var dl = "-" + sec.toFixed(2) + "s"; hS.style.animationDelay = dl; final.style.setProperty("--sd", dl); }
+    }
+    function update() {
+      var t = clockTarget(cfg), frac = 0, now = Date.now();
+      if (t && t.mode === "build") frac = Math.min(1, (now - t.start) / (t.end - t.start));
+      var elapsedH = frac * (t && t.hours ? t.hours : 48);
+      hH.style.transform = "rotate(" + (elapsedH / 48 * 360).toFixed(2) + "deg)";
+      hM.style.transform = "rotate(" + ((elapsedH * 60) % 60 / 60 * 360).toFixed(2) + "deg)";
+      var rem = Math.max(0, 1 - elapsedH / 48);
+      arc.setAttribute("stroke-dasharray", rem.toFixed(4) + " 1");
+      arc.setAttribute("stroke-dashoffset", (-(1 - rem)).toFixed(4));
+    }
+    setSecond(); update();
+    setInterval(update, 20000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) setSecond(); });
+    if (!reduce && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { setSecond(); final.classList.add("is-rack"); io.disconnect(); }
+      }, { threshold: 0.55 });
+      io.observe(final);
+    }
+  }
+
   // ---------- queue: random arrivals, no repeating pattern ----------
   function initQueue() {
     var svg = $(".queue");
@@ -690,6 +796,8 @@
     renderArchive(cfg);
     renderWeeks(cfg);
     renderIntro(cfg);
+    initLed(cfg);
+    initDial(cfg);
   }
 
   initLoader();
