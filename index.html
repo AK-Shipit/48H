@@ -3,154 +3,195 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>48H — Din landningssida, live på 48 timmar</title>
-  <meta name="description" content="Landningssidor för grundare med deadline. Byggda för hand i öppen kö, levererade på 48 timmar.">
-  <meta property="og:title" content="48H — Din landningssida, live på 48 timmar">
-  <meta property="og:description" content="Byggd för hand i öppen kö. Följ klockan tills sidan släpps.">
-  <meta name="theme-color" content="#0d0d0c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0d0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff5b1f'/%3E%3C/svg%3E">
+  <title>48H · Din landningssida, live på 48 timmar</title>
+  <meta name="description" content="Landningssidor för grundare med deadline. Byggda för hand i en öppen kö och levererade på 48 timmar.">
+  <meta property="og:title" content="48H · Din landningssida, live på 48 timmar">
+  <meta property="og:description" content="Byggd för hand i en öppen kö. Följ klockan tills sidan släpps.">
+  <meta name="theme-color" content="#15100c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315100c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff6a2b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Hoppa till innehållet</a>
 
+  <!-- LOADER: klockan startar -->
+  <div class="loader" data-loader aria-hidden="true">
+    <div class="loader__inner">
+      <p class="loader__num"><span data-loader-num>00</span><span class="loader__h">h</span></p>
+      <p class="loader__label mono">Klockan startar</p>
+    </div>
+  </div>
+
   <header class="nav">
     <div class="wrap nav__inner">
       <a class="brand" href="/" aria-label="48H, startsida">
-        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__mark" aria-hidden="true"></span>
         <span data-brand>48H</span>
+      </a>
+      <a class="nav__status" href="#just-nu" data-nav-status>
+        <span class="dot" aria-hidden="true"></span><span data-nav-status-text>Nästa bygge</span>
       </a>
       <nav aria-label="Huvudmeny" class="nav__links">
         <a href="#sa-funkar-det">Så funkar det</a>
-        <a href="#kon">Kön</a>
+        <a href="#just-nu">Kön</a>
         <a href="#pris">Pris</a>
         <a href="#fragor">Frågor</a>
       </nav>
-      <a class="btn btn--small" href="#kon">Se lediga platser</a>
+      <a class="btn btn--small" href="#just-nu">Boka plats <span class="btn__arrow" aria-hidden="true">↗</span></a>
     </div>
   </header>
 
   <main id="main">
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow">Landningssidor för grundare med deadline</p>
-          <h1>Din landningssida.<br><span class="accent">Live på 48 timmar.</span></h1>
-          <p class="lead">Byggd för hand i en öppen kö. Du ser klockan ticka, stegen tändas och sidan växa fram, tills den släpps.</p>
-          <div class="hero__ctas">
-            <a class="btn" href="#kon">Se lediga platser</a>
-            <a class="btn btn--ghost" href="#sa-funkar-det">Så funkar det</a>
-          </div>
-          <ul class="facts" aria-label="I korthet">
-            <li><strong data-capacity>2</strong> platser i veckan</li>
-            <li><strong>Text</strong> ingår</li>
-            <li><strong>1</strong> revideringsrunda</li>
-          </ul>
+      <div class="ambient" aria-hidden="true"><i class="ambient__glow"></i><i class="ambient__slats"></i></div>
+      <div class="wrap hero__inner">
+        <p class="chip">Landningssidor för grundare med deadline</p>
+        <h1>
+          <span class="serif">Din landningssida,</span>
+          <strong class="accent">live på 48 timmar.</strong>
+        </h1>
+        <p class="lead">Byggd för hand i en öppen kö. Du ser klockan ticka, stegen tändas och sidan växa fram, tills den släpps.</p>
+        <div class="hero__ctas">
+          <a class="btn" href="#just-nu">Se lediga platser <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="btn btn--glass" href="#sa-funkar-det">Så funkar det</a>
         </div>
+      </div>
+      <p class="scrollcue mono" aria-hidden="true">Scrolla, så spolar vi fram 48 timmar</p>
+    </section>
 
-        <!-- LIVE CARD -->
-        <article class="live" aria-labelledby="live-title" data-live>
-          <div class="live__top">
-            <span class="pill pill--live" data-live-label><span class="pulse" aria-hidden="true"></span>Exempel</span>
-            <span class="live__meta mono" data-live-meta>Så ser ett pågående bygge ut</span>
+    <!-- STORY: scroll = klockan -->
+    <section class="story" id="sa-funkar-det" data-story aria-labelledby="story-title">
+      <div class="story__sticky">
+        <div class="ambient ambient--story" aria-hidden="true"><i class="ambient__glow"></i></div>
+        <div class="wrap story__grid">
+          <div class="story__copy">
+            <h2 id="story-title" class="sr-only">Så funkar det: fyra steg på 48 timmar</h2>
+            <p class="story__hour mono" data-story-hour>Timme 00</p>
+            <p class="story__clock" data-story-clock aria-hidden="true">48:00:00</p>
+            <ol class="story__steps" data-story-steps>
+              <li data-s="0" class="is-active">
+                <h3><span class="serif">Timme 0.</span> <strong>Brief.</strong></h3>
+                <p>Ett kort formulär och ett samtal på 20 minuter. Klockan startar när allt material är inne.</p>
+              </li>
+              <li data-s="1">
+                <h3><span class="serif">Orden</span> <strong>först.</strong></h3>
+                <p>Vad ni gör, för vem och varför nu. Budskapet skrivs innan något ritas.</p>
+              </li>
+              <li data-s="2">
+                <h3><span class="serif">Formen</span> <strong>tar plats.</strong></h3>
+                <p>Egen typografi, färg och ett signaturelement som bara passar er. Ingen mall med utbytt logga.</p>
+              </li>
+              <li data-s="3">
+                <h3><span class="serif">Timme 48.</span> <strong>Live.</strong></h3>
+                <p>Klockan når noll, sidan släpps och länken är er att dela. En revideringsrunda ingår.</p>
+              </li>
+            </ol>
           </div>
-          <h2 class="live__name" id="live-title" data-live-name>Hemlig startup #07</h2>
-          <p class="clock mono" data-live-clock aria-live="off">31:12:08</p>
-          <p class="clock__label" data-live-clock-label>kvar till leverans</p>
 
-          <ol class="steps" data-steps aria-label="Byggets steg">
-            <li data-step="brief">Brief</li>
-            <li data-step="text">Text</li>
-            <li data-step="design">Design</li>
-            <li data-step="live">Live</li>
-          </ol>
-
-          <div class="preview" aria-hidden="true">
-            <div class="preview__bar"><span></span><span></span><span></span></div>
-            <div class="preview__frame" data-preview>
-              <div class="mock" data-mock>
-                <div class="mock__nav"><i></i><i></i><i></i></div>
-                <div class="mock__h1"></div>
-                <div class="mock__h1 mock__h1--short"></div>
-                <div class="mock__p"></div>
-                <div class="mock__btn"></div>
-                <div class="mock__cards"><i></i><i></i><i></i></div>
+          <div class="stage" aria-hidden="true">
+            <div class="device" data-device>
+              <div class="device__bar">
+                <span class="device__dots"><i></i><i></i><i></i></span>
+                <span class="device__url mono"><span class="device__lock"></span>dittbolag.se</span>
+                <span class="device__live mono">Live</span>
               </div>
-              <img alt="" data-preview-img hidden>
+              <div class="site">
+                <div class="site__nav"><b></b><i></i><i></i><i></i><em></em></div>
+                <div class="site__hero">
+                  <p class="site__kicker"><span>Ert löfte</span></p>
+                  <p class="site__h"><span>Det ni gör,</span> <span>i en mening.</span></p>
+                  <p class="site__p"><span>Den här ytan är där er sida växer fram, timme för timme.</span></p>
+                  <p class="site__btns"><span class="site__btn">Kom igång</span><span class="site__btn site__btn--ghost">Läs mer</span></p>
+                </div>
+                <div class="site__visual"><i></i></div>
+                <div class="site__cards"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="phone" data-phone>
+              <div class="phone__screen">
+                <i class="phone__h"></i><i class="phone__h phone__h--b"></i><i class="phone__p"></i><i class="phone__btn"></i><i class="phone__img"></i>
+              </div>
             </div>
           </div>
-          <p class="live__foot mono" data-sharpen>Nästa skärpning om —</p>
-        </article>
+        </div>
+        <div class="story__progress" aria-hidden="true"><i data-story-bar></i></div>
       </div>
     </section>
 
-    <!-- HOW -->
-    <section class="section" id="sa-funkar-det" aria-labelledby="how-title">
+    <!-- JUST NU: live + kö -->
+    <section class="section" id="just-nu" aria-labelledby="now-title">
+      <div class="ambient ambient--soft" aria-hidden="true"><i class="ambient__glow"></i></div>
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Så funkar det</p>
-          <h2 id="how-title">Fyra steg. Ett offentligt löfte.</h2>
+          <p class="chip">Kön</p>
+          <h2 id="now-title"><span class="serif">Just nu</span> <strong>i kön.</strong></h2>
         </div>
-        <ol class="how">
-          <li>
-            <span class="how__n mono">01</span>
-            <h3>Brief</h3>
-            <p>Du fyller i ett kort formulär och vi tar ett samtal på 20 minuter. Klockan startar när allt material är inne.</p>
-          </li>
-          <li>
-            <span class="how__n mono">02</span>
-            <h3>Text</h3>
-            <p>Budskapet skrivs först. Vad ni gör, för vem och varför nu, utan tomma ord.</p>
-          </li>
-          <li>
-            <span class="how__n mono">03</span>
-            <h3>Design</h3>
-            <p>Egen typografi, färg och ett signaturelement som bara passar er. Ingen mall med utbytt logga.</p>
-          </li>
-          <li>
-            <span class="how__n mono">04</span>
-            <h3>Live</h3>
-            <p>Klockan når noll, sidan släpps och länken är din att dela. En revideringsrunda ingår.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
 
-    <!-- QUEUE -->
-    <section class="section section--alt" id="kon" aria-labelledby="queue-title">
-      <div class="wrap queue">
-        <div class="queue__main">
-          <div class="section__head">
-            <p class="eyebrow">Kön</p>
-            <h2 id="queue-title">Veckans platser</h2>
-            <p class="muted">Ett bygge i taget. Varje plats startar på en fast tid.</p>
+        <div class="now">
+          <article class="glass live" aria-labelledby="live-title" data-live>
+            <div class="live__top">
+              <span class="tag tag--live" data-live-label><span class="pulse" aria-hidden="true"></span>Exempel</span>
+              <span class="live__meta mono" data-live-meta>Så ser ett pågående bygge ut</span>
+            </div>
+            <h3 class="live__name" id="live-title" data-live-name>Hemlig startup #07</h3>
+            <p class="clock mono" data-live-clock aria-live="off">31:12:08</p>
+            <p class="clock__label" data-live-clock-label>kvar till leverans</p>
+            <ol class="steps" data-steps aria-label="Byggets steg">
+              <li data-step="brief">Brief</li>
+              <li data-step="text">Text</li>
+              <li data-step="design">Design</li>
+              <li data-step="live">Live</li>
+            </ol>
+            <div class="preview" aria-hidden="true">
+              <div class="preview__frame" data-preview>
+                <div class="mock" data-mock>
+                  <div class="mock__nav"><i></i><i></i><i></i></div>
+                  <div class="mock__h1"></div>
+                  <div class="mock__h1 mock__h1--short"></div>
+                  <div class="mock__p"></div>
+                  <div class="mock__btn"></div>
+                  <div class="mock__cards"><i></i><i></i><i></i></div>
+                </div>
+                <img alt="" data-preview-img hidden>
+              </div>
+            </div>
+            <p class="live__foot mono" data-sharpen>Nästa skärpning om …</p>
+          </article>
+
+          <div class="now__side">
+            <div class="glass slots-card">
+              <div class="slots-card__head">
+                <h3>Veckans platser</h3>
+                <p class="muted">Ett bygge i taget, på fasta tider.</p>
+              </div>
+              <ul class="slots" data-slots>
+                <li class="slot slot--empty">Laddar platser…</li>
+              </ul>
+            </div>
+            <div class="glass drop" aria-labelledby="drop-title">
+              <p class="mono drop__eyebrow">Nästa släpp</p>
+              <h3 id="drop-title" data-drop-label>Nya platser släpps söndag 20:00</h3>
+              <p class="drop__clock mono" data-drop-clock>…</p>
+              <a class="btn btn--glass btn--block" data-notify hidden>Påminn mig <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <ul class="slots" data-slots>
-            <li class="slot slot--empty">Laddar platser…</li>
-          </ul>
         </div>
-        <aside class="drop" aria-labelledby="drop-title">
-          <p class="eyebrow">Nästa släpp</p>
-          <h3 id="drop-title" data-drop-label>Nya platser släpps söndag 20:00</h3>
-          <p class="drop__clock mono" data-drop-clock>—</p>
-          <a class="btn btn--ghost btn--block" data-notify hidden>Påminn mig</a>
-        </aside>
       </div>
     </section>
 
-    <!-- INCLUDED -->
+    <!-- VAD DU FÅR -->
     <section class="section" aria-labelledby="incl-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Vad du får</p>
-          <h2 id="incl-title">En sida. Gjord ordentligt.</h2>
+          <p class="chip">Vad du får</p>
+          <h2 id="incl-title"><span class="serif">En sida.</span> <strong>Gjord ordentligt.</strong></h2>
         </div>
         <div class="incl">
-          <div>
+          <div class="glass incl__card">
             <h3>Ingår</h3>
             <ul class="list list--yes">
               <li>Landningssida: hero, problem, lösning, socialt bevis och CTA</li>
@@ -162,7 +203,7 @@
               <li>Överlämning till ert eget konto</li>
             </ul>
           </div>
-          <div>
+          <div class="glass incl__card incl__card--no">
             <h3>Ingår inte</h3>
             <ul class="list list--no">
               <li>Flera sidor, blogg, webbshop eller inloggning</li>
@@ -176,38 +217,39 @@
       </div>
     </section>
 
-    <!-- PRICE -->
-    <section class="section section--alt" id="pris" aria-labelledby="price-title">
+    <!-- PRIS -->
+    <section class="section" id="pris" aria-labelledby="price-title">
+      <div class="ambient ambient--soft ambient--right" aria-hidden="true"><i class="ambient__glow"></i></div>
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Pris</p>
-          <h2 id="price-title">Fast pris. Fast tid.</h2>
+          <p class="chip">Pris</p>
+          <h2 id="price-title"><span class="serif">Fast pris.</span> <strong>Fast tid.</strong></h2>
         </div>
         <div class="prices">
-          <article class="price">
+          <article class="glass price">
             <h3>Standard</h3>
-            <p class="price__time mono">48 h</p>
+            <p class="price__time mono">48 timmar</p>
             <p class="price__amount" data-price-standard>12 000 kr</p>
             <p class="muted" data-price-note>exkl. moms</p>
-            <a class="btn btn--ghost btn--block" href="#kon">Välj plats</a>
+            <a class="btn btn--glass btn--block" href="#just-nu">Välj plats <span class="btn__arrow" aria-hidden="true">↗</span></a>
           </article>
-          <article class="price price--hi">
+          <article class="glass price price--hi">
             <h3>Express</h3>
-            <p class="price__time mono">24 h</p>
+            <p class="price__time mono">24 timmar</p>
             <p class="price__amount" data-price-express>+ 5 000 kr</p>
             <p class="muted">Förtur i kön</p>
-            <a class="btn btn--block" href="#kon">Välj plats</a>
+            <a class="btn btn--block" href="#just-nu">Välj plats <span class="btn__arrow" aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ARCHIVE -->
+    <!-- ARKIV -->
     <section class="section" id="arkiv" aria-labelledby="archive-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="eyebrow">Arkiv</p>
-          <h2 id="archive-title">Levererat</h2>
+          <p class="chip">Arkiv</p>
+          <h2 id="archive-title"><span class="serif">Levererat,</span> <strong>på klockan.</strong></h2>
         </div>
         <ul class="archive" data-archive>
           <li class="archive__empty">Arkivet är tomt än så länge. Varje levererad sida hamnar här med sin exakta leveranstid.</li>
@@ -215,12 +257,12 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section--alt" id="fragor" aria-labelledby="faq-title">
+    <!-- FRÅGOR -->
+    <section class="section" id="fragor" aria-labelledby="faq-title">
       <div class="wrap faq">
         <div class="section__head">
-          <p class="eyebrow">Frågor</p>
-          <h2 id="faq-title">Klockans regler</h2>
+          <p class="chip">Frågor</p>
+          <h2 id="faq-title"><span class="serif">Klockans</span> <strong>regler.</strong></h2>
         </div>
         <div class="faq__list">
           <details>
@@ -246,11 +288,20 @@
         </div>
       </div>
     </section>
+
+    <!-- AVSLUT -->
+    <section class="final">
+      <div class="ambient" aria-hidden="true"><i class="ambient__glow"></i><i class="ambient__slats"></i></div>
+      <div class="wrap final__inner">
+        <h2><span class="serif">Har du en deadline?</span> <strong class="accent">Vi har en klocka.</strong></h2>
+        <a class="btn" href="#just-nu">Se lediga platser <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <span class="brand"><span class="brand__dot" aria-hidden="true"></span><span data-brand>48H</span></span>
+      <span class="brand"><span class="brand__mark" aria-hidden="true"></span><span data-brand>48H</span></span>
       <a data-email-link hidden></a>
       <span class="muted">© <span data-year>2026</span></span>
     </div>

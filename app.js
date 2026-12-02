@@ -156,10 +156,10 @@
 
   // ---------- queue ----------
   var STATUS = {
-    ledig: { text: "Ledig", cls: "pill--free" },
-    bokad: { text: "Bokad", cls: "pill--taken" },
-    pagar: { text: "Pågår", cls: "pill--running" },
-    "pågår": { text: "Pågår", cls: "pill--running" }
+    ledig: { text: "Ledig", cls: "tag--free" },
+    bokad: { text: "Bokad", cls: "tag--taken" },
+    pagar: { text: "Pågår", cls: "tag--running" },
+    "pågår": { text: "Pågår", cls: "tag--running" }
   };
 
   function renderSlots(cfg) {
@@ -196,7 +196,7 @@
       info.appendChild(sub);
 
       var pill = document.createElement("span");
-      pill.className = "pill " + st.cls;
+      pill.className = "tag " + st.cls;
       pill.textContent = st.text;
 
       var btn = document.createElement("a");
@@ -255,6 +255,92 @@
     });
   }
 
+
+  // ---------- loader: 00h -> 48h ----------
+  function initLoader() {
+    var el = $("[data-loader]");
+    if (!el) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem("48h-loaded") === "1"; } catch (e) {}
+    if (reduce || seen) { el.classList.add("is-done"); return; }
+    var num = $("[data-loader-num]");
+    var t0 = performance.now(), dur = 1100;
+    function step(t) {
+      var k = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      num.textContent = pad(Math.round(48 * eased));
+      if (k < 1) requestAnimationFrame(step);
+      else setTimeout(function () { el.classList.add("is-done"); }, 250);
+    }
+    requestAnimationFrame(step);
+    try { sessionStorage.setItem("48h-loaded", "1"); } catch (e) {}
+  }
+
+  // ---------- nav ----------
+  function initNav() {
+    var nav = $(".nav");
+    function onScroll() { nav.classList.toggle("is-scrolled", window.scrollY > 40); }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function initNavStatus(cfg) {
+    var txt = $("[data-nav-status-text]");
+    if (!txt) return;
+    function tick() {
+      var b = cfg.activeBuild, now = Date.now();
+      if (b && !b.waitingForMaterial) {
+        var end = new Date(b.start).getTime() + (b.hours || 48) * 3600000;
+        if (end > now) { txt.textContent = "Byggs just nu · " + hms(end - now); return; }
+      }
+      var next = (cfg.slots || []).map(function (s) { return new Date(s.start).getTime(); })
+        .filter(function (t) { return t > now; }).sort(function (a, b) { return a - b; })[0];
+      txt.textContent = next ? "Nästa bygge startar om " + (next - now > 86400000 ? dhm(next - now) : hms(next - now)) : "Nya platser kommer snart";
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // ---------- story: scroll = 48 hours ----------
+  function initStory() {
+    var story = $("[data-story]");
+    if (!story) return;
+    var stage = $(".stage", story);
+    var clock = $("[data-story-clock]");
+    var hour = $("[data-story-hour]");
+    var steps = $$("[data-story-steps] li");
+    var bar = $("[data-story-bar]");
+    var last = -1, ticking = false;
+
+    function update() {
+      ticking = false;
+      var r = story.getBoundingClientRect();
+      var total = story.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      // Brief, Text, Design share the first 97 % of the scroll; Live is the end state.
+      var stageIdx = p >= 0.97 ? 3 : Math.min(2, Math.floor(p / (0.97 / 3)));
+      story.style.setProperty("--p", p.toFixed(4));
+      if (bar) bar.style.setProperty("--p", p.toFixed(4));
+      var left = Math.round(48 * 3600 * (1 - p)) * 1000;
+      clock.textContent = hms(left);
+      hour.textContent = "Timme " + pad(Math.min(48, Math.floor(48 * p)));
+      if (stageIdx === 2) {
+        var local = (p - 2 * 0.97 / 3) / (0.97 / 3);
+        stage.style.setProperty("--sb", (6 * (1 - local)).toFixed(2) + "px");
+      }
+      if (stageIdx !== last) {
+        last = stageIdx;
+        stage.setAttribute("data-stage", String(stageIdx));
+        steps.forEach(function (li, i) { li.classList.toggle("is-active", i === stageIdx); });
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+  }
+
   // ---------- config-driven text ----------
   function applyConfig(cfg) {
     if (cfg.brand) {
@@ -276,11 +362,16 @@
 
   function boot(cfg) {
     applyConfig(cfg);
+    initNavStatus(cfg);
     initLive(cfg);
     renderSlots(cfg);
     initDrop(cfg);
     renderArchive(cfg);
   }
+
+  initLoader();
+  initNav();
+  initStory();
 
   fetch("/status.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
