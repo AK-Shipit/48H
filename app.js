@@ -357,6 +357,58 @@
     else window.addEventListener("resize", fit);
   }
 
+
+  // ---------- capacity per week + intro price ----------
+  function isoWeek(date) {
+    var p = stockholmParts(date);
+    var d = new Date(Date.UTC(p.y, p.m - 1, p.d));
+    var day = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - day);
+    var y0 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    return { year: d.getUTCFullYear(), week: Math.ceil(((d - y0) / 86400000 + 1) / 7) };
+  }
+
+  function renderWeeks(cfg) {
+    var ul = $("[data-weeks]");
+    if (!ul) return;
+    var now = Date.now(), slots = cfg.slots || [];
+    ul.innerHTML = "";
+    for (var i = 0; i < 4; i++) {
+      var w = isoWeek(new Date(now + i * 7 * 86400000));
+      var inWeek = slots.filter(function (s) {
+        var t = new Date(s.start); var k = isoWeek(t);
+        return k.year === w.year && k.week === w.week && t.getTime() + (s.hours || 48) * 3600000 > now;
+      });
+      var free = inWeek.filter(function (s) { return (s.status || "ledig") === "ledig"; }).length;
+      var li = document.createElement("li");
+      var label, cls;
+      if (!inWeek.length) { label = i === 0 ? "Inga platser kvar" : "Släpps snart"; cls = "is-soon"; if (i === 0) cls = "is-full"; }
+      else if (!free) { label = "Fullbokat"; cls = "is-full"; }
+      else { label = free + " av " + inWeek.length + " kvar"; cls = free === 1 ? "is-last" : "is-free"; }
+      li.className = cls;
+      li.innerHTML = '<span class="mono">v. ' + w.week + '</span><b></b>';
+      li.querySelector("b").textContent = label;
+      ul.appendChild(li);
+    }
+  }
+
+  function renderIntro(cfg) {
+    var it = cfg.intro;
+    if (!it || !it.total || (it.taken || 0) >= it.total) return;
+    var left = it.total - (it.taken || 0);
+    var chip = $("[data-intro]"), card = $("[data-intro-card]");
+    if (chip) {
+      $("[data-intro-text]").textContent = "Lanseringspris " + it.price + " för de " + it.total + " första · " + left + " kvar";
+      chip.hidden = false;
+    }
+    if (card) {
+      $("[data-intro-was]").textContent = (cfg.prices && cfg.prices.standard) || "20 000 kr";
+      $("[data-intro-left]").textContent = left + " av " + it.total + " kvar till lanseringspris";
+      $("[data-price-standard]").textContent = it.price;
+      card.hidden = false;
+    }
+  }
+
   // ---------- config-driven text ----------
   function applyConfig(cfg) {
     if (cfg.brand) {
@@ -367,6 +419,7 @@
       if (cfg.prices.express) $("[data-price-express]").textContent = cfg.prices.express;
       if (cfg.prices.note) $("[data-price-note]").textContent = cfg.prices.note;
       if (cfg.prices.launch && $("[data-price-launch]")) $("[data-price-launch]").textContent = cfg.prices.launch;
+      if (cfg.prices.deposit && $("[data-deposit]")) $("[data-deposit]").textContent = cfg.prices.deposit;
     }
     if (cfg.email) {
       var e = $("[data-email-link]");
@@ -384,6 +437,8 @@
     renderSlots(cfg);
     initDrop(cfg);
     renderArchive(cfg);
+    renderWeeks(cfg);
+    renderIntro(cfg);
   }
 
   initLoader();

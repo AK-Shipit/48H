@@ -483,6 +483,27 @@ h2 .serif { font-size: 1.08em; }
 .addon__price .price__amount { margin-top: 0; font-size: 40px; white-space: nowrap; }
 @media (max-width: 980px) { .addon { grid-template-columns: minmax(0, 1fr); } .addon__price { text-align: left; } }
 
+/* FOMO: intro, weeks, terms */
+.intro-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 106, 43, .5); background: rgba(255, 106, 43, .1); font-size: 14px; font-weight: 500; }
+.weeks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.weeks li { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 238, 220, .04); }
+.weeks li span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.weeks li b { font-size: 14px; font-weight: 600; }
+.weeks .is-full b { color: var(--muted); text-decoration: line-through; }
+.weeks .is-last { border-color: rgba(255, 106, 43, .55); background: rgba(255, 106, 43, .1); }
+.weeks .is-last b { color: var(--accent-hi); }
+.weeks .is-soon b { color: var(--muted); font-weight: 500; }
+.price__intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 22px; font-size: 14px; color: var(--accent-hi); }
+.price__intro s { color: var(--muted); font-size: 18px; }
+.price__intro + .price__amount { margin-top: 6px; }
+.price__fine { margin-top: 20px; max-width: 880px; font-size: 14px; color: var(--muted); }
+.price__fine a { color: var(--text); }
+.terms dl { margin: 0 0 24px; display: grid; gap: 0; }
+.terms dl div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+@media (max-width: 680px) { .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .terms dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
 /* ARCHIVE */
 .archive { list-style: none; padding: 0; margin: 0; }
 .archive li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); }

@@ -14,9 +14,10 @@ Landningssida för tjänsten "landningssida på 48 timmar". Statisk sajt (HTML, 
 | `email` | Kontaktadress. Används för boknings- och påminnelseknappar om inga länkar är satta |
 | `bookingUrl` | Länk till bokning eller betalning (till exempel en betallänk eller ett formulär). Tom = knapparna visar "Bokning öppnar snart" |
 | `notifyUrl` | Länk till ett formulär för påminnelser om nya platser |
-| `prices` | Priserna som visas |
+| `prices` | Priserna som visas, inklusive `deposit` (bokningsavgift) och `launch` (lanseringspaketet) |
+| `intro` | Lanseringspris: `price`, `total` (antal platser) och `taken` (hur många som sålts). Öka `taken` vid varje bokning. När `taken` når `total` försvinner erbjudandet |
 | `drop` | När nya platser släpps: `weekday` (0 = söndag, 1 = måndag …) och `time` |
-| `slots` | Veckans platser. `status`: `ledig`, `bokad` eller `pågår`. Passerade platser döljs automatiskt |
+| `slots` | Platserna. `status`: `ledig`, `bokad` eller `pågår`. Passerade platser döljs automatiskt. Beläggningen för de kommande fyra veckorna räknas ut härifrån |
 | `activeBuild` | Bygget som pågår. `null` = sidan visar en tydligt märkt exempelvisning |
 | `archive` | Levererade sidor |
 

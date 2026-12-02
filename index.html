@@ -55,6 +55,7 @@
           <strong class="accent">live på 48 timmar.</strong>
         </h1>
         <p class="lead">Byggd för hand, unik för ert varumärke, i en öppen kö. Du ser klockan ticka och sidan växa fram, tills den släpps.</p>
+        <p class="intro-chip" data-intro hidden><span class="dot" aria-hidden="true"></span><span data-intro-text>Lanseringspris för de 10 första</span></p>
         <div class="hero__ctas">
           <a class="btn" href="#just-nu">Se lediga platser <span class="btn__arrow" aria-hidden="true">↗</span></a>
           <a class="btn btn--glass" href="#sa-funkar-det">Så funkar det</a>
@@ -416,6 +417,7 @@
                 <h3>Veckans platser</h3>
                 <p class="muted">Ett bygge i taget, på fasta tider.</p>
               </div>
+              <ul class="weeks" data-weeks aria-label="Beläggning kommande veckor"></ul>
               <ul class="slots" data-slots>
                 <li class="slot slot--empty">Laddar platser…</li>
               </ul>
@@ -479,6 +481,7 @@
           <article class="glass price">
             <h3>Standard</h3>
             <p class="price__time mono">48 timmar</p>
+            <p class="price__intro" data-intro-card hidden><s data-intro-was>20 000 kr</s><span data-intro-left>10 av 10 kvar till lanseringspris</span></p>
             <p class="price__amount" data-price-standard>20 000 kr</p>
             <p class="muted" data-price-note>exkl. moms</p>
             <a class="btn btn--glass btn--block" href="#just-nu">Välj plats <span class="btn__arrow" aria-hidden="true">↗</span></a>
@@ -492,6 +495,7 @@
             <a class="btn btn--block" href="#just-nu">Välj plats <span class="btn__arrow" aria-hidden="true">↗</span></a>
           </article>
         </div>
+        <p class="price__fine">Boka med en bokningsavgift på <span data-deposit>3 000 kr</span> som dras av från priset. Resten betalas innan klockan startar. Tjänsten säljs till företag. <a href="#villkor">Avbokningsvillkor ↓</a></p>
         <article class="glass addon">
           <div class="addon__head">
             <p class="chip">Tillägg</p>
@@ -533,6 +537,19 @@
           <h2 id="faq-title"><span class="serif">Klockans</span> <strong>regler.</strong></h2>
         </div>
         <div class="faq__list">
+          <details id="villkor">
+            <summary>Vad gäller om vi behöver avboka eller flytta?</summary>
+            <div class="terms">
+              <dl>
+                <div><dt>Mer än 7 dagar före platsen</dt><dd>Allt återbetalas utom bokningsavgiften.</dd></div>
+                <div><dt>7–3 dagar före</dt><dd>Halva beloppet återbetalas.</dd></div>
+                <div><dt>Mindre än 72 timmar före</dt><dd>Ingen återbetalning, men platsen kan flyttas en gång.</dd></div>
+                <div><dt>Material saknas vid start</dt><dd>Platsen flyttas till nästa lediga. Andra gången räknas det som avbokning.</dd></div>
+                <div><dt>Om vi missar klockan</dt><dd>Expresstillägget återbetalas. Standard får 20 % rabatt.</dd></div>
+                <div><dt>Om vi blir sjuka</dt><dd>Platsen flyttas och expresstillägget återbetalas.</dd></div>
+              </dl>
+            </div>
+          </details>
           <details>
             <summary>Blir det inte en mallsida när det går så snabbt?</summary>
             <p>Nej. Snabbheten kommer från en fast process och egna byggstenar, inte från färdiga mallar. Riktningen, texten och signaturelementet tas fram för just er, och allt kontrolleras mot en lista innan avtäckningen.</p>
