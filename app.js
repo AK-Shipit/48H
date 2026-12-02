@@ -366,6 +366,7 @@
       if (cfg.prices.standard) $("[data-price-standard]").textContent = cfg.prices.standard;
       if (cfg.prices.express) $("[data-price-express]").textContent = cfg.prices.express;
       if (cfg.prices.note) $("[data-price-note]").textContent = cfg.prices.note;
+      if (cfg.prices.launch && $("[data-price-launch]")) $("[data-price-launch]").textContent = cfg.prices.launch;
     }
     if (cfg.email) {
       var e = $("[data-email-link]");
