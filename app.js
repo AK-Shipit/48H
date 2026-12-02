@@ -385,6 +385,14 @@
       if (!inWeek.length) { label = i === 0 ? "Inga platser kvar" : "Släpps snart"; cls = "is-soon"; if (i === 0) cls = "is-full"; }
       else if (!free) { label = "Fullbokat"; cls = "is-full"; }
       else { label = free + " av " + inWeek.length + " kvar"; cls = free === 1 ? "is-last" : "is-free"; }
+      if (i === 0 || (i === 1 && !document.__signSet)) {
+        var sign = document.querySelector("[data-truck-sign]"), sign2 = document.querySelector("[data-truck-sign2]");
+        if (sign && sign2 && inWeek.length) {
+          sign.textContent = free ? "ÖPPET" : "FULLBOKAT";
+          sign2.textContent = free ? free + " KVAR V." + w.week : "V." + w.week;
+          document.__signSet = true;
+        }
+      }
       li.className = cls;
       li.innerHTML = '<span class="mono">v. ' + w.week + '</span><b></b>';
       li.querySelector("b").textContent = label;
