@@ -241,16 +241,17 @@ h2 .serif { font-size: 1.08em; }
 .ws::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .28; mix-blend-mode: overlay; pointer-events: none; z-index: 6; }
 .ws .tx { transition: color .5s ease, background .5s ease, opacity .5s ease; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .ws__glow { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; background: radial-gradient(62% 58% at 50% 26%, #ff2a1f 0%, #c40a0a 26%, #5c0303 55%, #160202 80%, #0b0606 100%); }
-.ws__smoke { position: absolute; left: 20%; right: 20%; top: 330px; height: 260px; opacity: 0; transition: opacity .9s ease; background: radial-gradient(50% 50% at 50% 50%, rgba(11, 4, 4, .95), rgba(11, 4, 4, .6) 45%, transparent 72%); filter: blur(10px); z-index: 2; }
+.ws__smoke { position: absolute; left: 0; right: 0; top: 300px; height: 504px; opacity: 0; transition: opacity .9s ease; background: radial-gradient(45% 40% at 50% 18%, rgba(11, 4, 4, .9), transparent 70%), linear-gradient(180deg, transparent 0%, rgba(11, 4, 4, .72) 26%, #0b0606 58%); z-index: 2; }
 .ws__nav { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 4; }
+.ws__nav::before { content: ""; position: absolute; left: -40px; right: -40px; top: -26px; height: 104px; z-index: -1; background: linear-gradient(180deg, rgba(11, 6, 6, .92) 0%, rgba(11, 6, 6, .7) 55%, rgba(11, 6, 6, 0) 100%); }
 .ws__logo { display: flex; flex-direction: column; line-height: .9; }
 .ws__logo b { font-family: "UnifrakturCook", serif; font-weight: 700; font-size: 34px; }
 .ws__logo small { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
-.ws__links { display: flex; gap: 30px; font-size: 15px; }
-.ws__word { position: absolute; left: 0; right: 0; top: -60px; text-align: center; z-index: 1; font-family: "UnifrakturCook", serif; font-weight: 700; font-size: 520px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.ws__links { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
+.ws__word { position: absolute; left: 0; right: 0; top: 10px; text-align: center; z-index: 1; font-family: "UnifrakturCook", serif; font-weight: 700; font-size: 450px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
 .ws__word .tx { color: #f6ecea; }
-.ws__lede { position: absolute; left: 56px; top: 410px; font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; z-index: 4; }
-.ws__geo { position: absolute; right: 56px; top: 414px; text-align: right; font-size: 12px; line-height: 1.8; letter-spacing: .08em; z-index: 4; color: #e9cfcb; }
+.ws__lede { position: absolute; left: 56px; top: 420px; text-shadow: 0 2px 16px rgba(0, 0, 0, .7); font-size: 28px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; z-index: 4; }
+.ws__geo { position: absolute; right: 56px; top: 424px; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); text-align: right; font-size: 12px; line-height: 1.8; letter-spacing: .08em; z-index: 4; color: #e9cfcb; }
 .ws__live { color: #ff6b5e; }
 .ws__h { position: absolute; left: 52px; top: 500px; font-size: 96px; font-weight: 400; letter-spacing: -0.06em; line-height: 1; z-index: 4; }
 .ws__all { position: absolute; right: 56px; top: 560px; font-size: 13px; letter-spacing: .08em; z-index: 4; }
