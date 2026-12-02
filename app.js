@@ -418,6 +418,132 @@
   }
 
 
+
+  // ---------- queue: random arrivals, no repeating pattern ----------
+  function initQueue() {
+    var svg = $(".queue");
+    if (!svg) return;
+    var R = Math.random;
+    var FRONT = 376, GAP = 74, EXIT = 470, START = -430, MIN = 58;
+    var all = $$(".q", svg).map(function (el) {
+      var kind = el.getAttribute("data-kind");
+      var c = {
+        el: el, kind: kind, bob: $(".q__bob", el), face: $(".q__face", el), prop: $(".q__prop", el),
+        blink: $(".blink", el), x: START, v: 0, state: "off", jit: 0, tgt: null, react: 0, t: 0, look: 0, looking: false
+      };
+      if (c.blink) { c.blink.style.animationDuration = (3.6 + R() * 3).toFixed(2) + "s"; c.blink.style.animationDelay = (-R() * 5).toFixed(2) + "s"; }
+      return c;
+    });
+    if (!all.length) return;
+    var line = [], leaving = [], recent = [], spawnT = 1 + R() * 2;
+
+    function pick() {
+      var free = all.filter(function (c) { return c.state === "off"; });
+      var fresh = free.filter(function (c) { return recent.indexOf(c.kind) < 0; });
+      var pool = fresh.length ? fresh : free;
+      return pool.length ? pool[Math.floor(R() * pool.length)] : null;
+    }
+    function remember(c) { recent.push(c.kind); if (recent.length > 4) recent.shift(); }
+    function speed(c) { return c.kind === "man" ? 30 + R() * 10 : c.kind === "girl" ? 80 + R() * 30 : 58 + R() * 34; }
+    function bobRate(c, walking) {
+      var d = walking ? (c.kind === "man" ? 0.95 : c.kind === "girl" ? 0.42 : 0.5 + R() * 0.15) : 1.15 + R() * 0.8;
+      c.bob.style.animationDuration = d.toFixed(2) + "s";
+    }
+    function face(c, back) { c.looking = back; c.face.setAttribute("transform", back ? "translate(48 0) scale(-1 1)" : ""); }
+    function place(c) { c.el.style.transform = "translateX(" + c.x.toFixed(1) + "px)"; }
+    function enter(c, x) {
+      c.state = "line"; c.x = x; c.v = 0; c.sp = speed(c); c.jit = (R() - 0.5) * 12; c.tgt = null; c.react = 0;
+      c.look = 3 + R() * 7; c.walking = null; c.el.style.opacity = 1; c.prop.style.opacity = 0; face(c, false);
+      line.push(c); remember(c);
+    }
+
+    // start with a random, partly filled line
+    all.forEach(function (c) { c.el.style.opacity = 0; place(c); });
+    var n = 2 + Math.floor(R() * 4);
+    for (var i = 0; i < n; i++) { var c0 = pick(); if (c0) enter(c0, FRONT - i * GAP); }
+    line.forEach(function (c, i) { c.x = FRONT - i * GAP + (i ? c.jit : 0); place(c); });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (line[0]) line[0].prop.style.opacity = 1;
+      return;
+    }
+
+    function stepLine(c, i, dt) {
+      var target = FRONT - i * GAP + (i ? c.jit : 0);
+      if (c.tgt === null || Math.abs(target - c.tgt) > 1) { if (c.tgt !== null) c.react = 0.15 + R() * 0.9; c.tgt = target; }
+      var gapTo = c.tgt - c.x;
+      var walking = false;
+      if (c.react > 0) c.react -= dt;
+      else if (gapTo > 0.4) {
+        var want = Math.min(c.sp, 6 + gapTo * 2.4);
+        c.v += (want - c.v) * Math.min(1, 3.5 * dt);
+        c.x += Math.min(c.v * dt, gapTo);
+        walking = true;
+      } else c.v = 0;
+      var ahead = line[i - 1];
+      if (ahead && c.x > ahead.x - MIN) { c.x = ahead.x - MIN; c.v *= 0.5; }
+      if (walking !== c.walking) { c.walking = walking; bobRate(c, walking); if (walking && c.looking) face(c, false); }
+
+      if (!walking && i > 0 && c.x > -10) {
+        c.look -= dt;
+        if (c.look <= 0) {
+          if (c.looking) { face(c, false); c.look = 3 + R() * 9; }
+          else { face(c, true); c.look = 0.7 + R() * 1.4; }
+        }
+      }
+      if (i === 0 && !walking && gapTo <= 0.4 && c.react <= 0) {
+        if (c.state === "line") {
+          c.state = "serve"; c.t = (c.kind === "man" ? 3.5 : 2.4) + R() * 3.2; face(c, false);
+          svg.classList.add("is-serving");
+        } else if (c.state === "serve") {
+          c.t -= dt;
+          if (c.t <= 0) { c.state = "got"; c.t = 0.6 + R() * 0.9; c.prop.style.opacity = 1; svg.classList.remove("is-serving"); }
+        } else if (c.state === "got") {
+          c.t -= dt;
+          if (c.t <= 0) { c.state = "leave"; c.v = 0; c.sp = speed(c); bobRate(c, true); line.shift(); leaving.push(c); }
+        }
+      }
+      place(c);
+    }
+
+    function stepLeave(c, dt) {
+      c.v += (c.sp * 0.8 - c.v) * Math.min(1, 3 * dt);
+      c.x += c.v * dt;
+      c.el.style.opacity = Math.max(0, Math.min(1, (EXIT - c.x) / 50)).toFixed(2);
+      place(c);
+      if (c.x >= EXIT) { c.state = "off"; c.x = START; c.el.style.opacity = 0; c.prop.style.opacity = 0; place(c); return false; }
+      return true;
+    }
+
+    var running = true, last = 0;
+    function tick(ts) {
+      if (!running) return;
+      var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+      last = ts;
+      spawnT -= dt;
+      if (spawnT <= 0) {
+        var cap = 3 + Math.floor(R() * 3);
+        var lastIn = line[line.length - 1];
+        if (line.length < cap && (!lastIn || lastIn.x > START + 120)) {
+          var c = pick();
+          if (c) enter(c, START);
+          spawnT = R() < 0.3 ? 0.7 + R() * 1.6 : 2.4 + R() * 5.5;
+        } else spawnT = 0.8 + R() * 2.2;
+      }
+      for (var i = 0; i < line.length; i++) stepLine(line[i], i, dt);
+      leaving = leaving.filter(function (c) { return stepLeave(c, dt); });
+      requestAnimationFrame(tick);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) {
+        var vis = en[0].isIntersecting;
+        if (vis && !running) { running = true; last = 0; requestAnimationFrame(tick); }
+        else if (!vis) running = false;
+      }).observe(svg);
+    }
+    requestAnimationFrame(tick);
+  }
+
   // ---------- birds: free flight, random landings on the truck ----------
   function initBirds() {
     var svg = $(".queue");
@@ -453,8 +579,9 @@
     var running = true, last = 0, t = 0;
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (en) {
-        running = en[0].isIntersecting;
-        if (running) { last = 0; requestAnimationFrame(tick); }
+        var vis = en[0].isIntersecting;
+        if (vis && !running) { running = true; last = 0; requestAnimationFrame(tick); }
+        else if (!vis) running = false;
       }).observe(svg);
     }
 
@@ -569,6 +696,7 @@
   initNav();
   initStory();
   initMinis();
+  initQueue();
   initBirds();
 
   fetch("/status.json", { cache: "no-store" })
