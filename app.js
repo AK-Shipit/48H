@@ -89,6 +89,8 @@
       start = end - 48 * 3600 * 1000;
       step = "design";
       name = "Hemlig startup #07";
+      var ex = $("[data-preview-img]");
+      ex.src = "/img/glod.jpg"; ex.hidden = false; $("[data-mock]").hidden = true;
     } else {
       start = new Date(b.start).getTime();
       end = start + (b.hours || 48) * 3600 * 1000;
@@ -174,7 +176,7 @@
     if (!slots.length) {
       var li = document.createElement("li");
       li.className = "slot slot--empty";
-      li.textContent = "Alla platser är tagna. Nya släpps vid nästa släpp.";
+      li.textContent = cfg._offline ? "Kunde inte hämta platserna just nu. Ladda om sidan om en stund." : "Alla platser är tagna. Nya släpps vid nästa släpp.";
       ul.appendChild(li);
       return;
     }
@@ -371,6 +373,7 @@
   function renderWeeks(cfg) {
     var ul = $("[data-weeks]");
     if (!ul) return;
+    if (cfg._offline) { ul.hidden = true; return; }
     var now = Date.now(), slots = cfg.slots || [];
     ul.innerHTML = "";
     for (var i = 0; i < 4; i++) {
@@ -810,5 +813,5 @@
   fetch("/status.json", { cache: "no-store" })
     .then(function (r) { return r.json(); })
     .then(boot)
-    .catch(function () { boot({}); });
+    .catch(function () { boot({ _offline: true }); });
 })();
