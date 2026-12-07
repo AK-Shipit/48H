@@ -107,7 +107,10 @@
     }
     $("[data-live-name]").textContent = name;
 
-    var clock = $("[data-live-clock]");
+    var clockEl = $("[data-live-clock]");
+    clockEl.textContent = "";
+    var setClock = ledFor(clockEl);
+    var clock = { set textContent(v) { setClock(v); clockEl.setAttribute("aria-label", v); } };
     var label = $("[data-live-clock-label]");
     var sharpen = $("[data-sharpen]");
     var target = $("[data-preview-img]").hidden ? $("[data-mock]") : $("[data-preview-img]");
@@ -266,12 +269,12 @@
     var seen = false;
     try { seen = sessionStorage.getItem("48h-loaded") === "1"; } catch (e) {}
     if (reduce || seen) { el.classList.add("is-done"); return; }
-    var num = $("[data-loader-num]");
+    var setNum = ledFor($("[data-loader-num]"));
     var t0 = performance.now(), dur = 1100;
     function step(t) {
       var k = Math.min(1, (t - t0) / dur);
       var eased = 1 - Math.pow(1 - k, 3);
-      num.textContent = pad(Math.round(48 * eased));
+      setNum(pad(Math.round(48 * eased)));
       if (k < 1) requestAnimationFrame(step);
       else setTimeout(function () { el.classList.add("is-done"); }, 250);
     }
@@ -310,6 +313,8 @@
     if (!story) return;
     var stage = $(".stage", story);
     var clock = $("[data-story-clock]");
+    clock.textContent = "";
+    var setClock = ledFor(clock);
     var hour = $("[data-story-hour]");
     var steps = $$("[data-story-steps] li");
     var bar = $("[data-story-bar]");
@@ -325,7 +330,7 @@
       story.style.setProperty("--p", p.toFixed(4));
       if (bar) bar.style.setProperty("--p", p.toFixed(4));
       var left = Math.round(48 * 3600 * (1 - p)) * 1000;
-      clock.textContent = hms(left);
+      setClock(hms(left));
       hour.textContent = "Timme " + pad(Math.min(48, Math.floor(48 * p)));
       if (stageIdx === 2) {
         var local = (p - 2 * 0.97 / 3) / (0.97 / 3);
@@ -446,27 +451,54 @@
     function v(x, ya, yb) { var a = ya + g, b = yb - g; return [x, a + t / 2, x + t / 2, a + t, x + t / 2, b - t, x, b - t / 2, x - t / 2, b - t, x - t / 2, a + t]; }
     return { a: h(y0), g: h(ym), d: h(y1), f: v(x0, y0, ym), b: v(x1, y0, ym), e: v(x0, ym, y1), c: v(x1, ym, y1) };
   }
+
+  // ---------- seven-segment renderer, shared by every clock on the page ----------
+  function ledFor(host, units) {
+    var NS = "http://www.w3.org/2000/svg", P = segPolys(), digits = [], key = null;
+    var svg = host.tagName.toLowerCase() === "svg" ? host : host.appendChild(document.createElementNS(NS, "svg"));
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("led7");
+    function el(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
+    function build(str) {
+      svg.textContent = ""; digits = [];
+      var x = 0, groupStart = 0, gi = 0, names = units || [];
+      function unit() {
+        if (!names[gi]) return;
+        var u = el("text", { "class": "led__unit", x: groupStart + (x - groupStart - 8) / 2, y: 84, "text-anchor": "middle" });
+        u.textContent = names[gi]; svg.appendChild(u);
+      }
+      str.split("").forEach(function (ch) {
+        if (ch === ":") {
+          unit(); gi++;
+          svg.appendChild(el("circle", { "class": "led__colon", cx: x + 4, cy: 21, r: 3.6 }));
+          svg.appendChild(el("circle", { "class": "led__colon", cx: x + 1, cy: 45, r: 3.6 }));
+          x += 22; groupStart = x; return;
+        }
+        var g = el("g", { transform: "translate(" + x + " 0) skewX(-7)" }), segs = {};
+        "abcdefg".split("").forEach(function (k) { var p = el("polygon", { "class": "s", points: P[k].join(" ") }); g.appendChild(p); segs[k] = p; });
+        svg.appendChild(g); digits.push({ segs: segs, ch: null }); x += 46;
+      });
+      unit();
+      svg.setAttribute("viewBox", "-6 -4 " + (x + 2) + " " + (units ? 92 : 74));
+    }
+    return function (str) {
+      var k = str.replace(/\d/g, "0");
+      if (k !== key) { key = k; build(str); }
+      var d = 0;
+      str.split("").forEach(function (ch) {
+        if (ch === ":") return;
+        var dg = digits[d++]; if (ch === dg.ch) return; dg.ch = ch;
+        var on = SEG[ch] || "";
+        for (var s in dg.segs) dg.segs[s].classList.toggle("on", on.indexOf(s) >= 0);
+      });
+    };
+  }
+
   function initLed(cfg) {
     var box = $("[data-led]");
     if (!box) return;
     var svg = $("[data-led-digits]"), label = $("[data-led-label]"), screen = $("[data-led-screen]");
-    var NS = "http://www.w3.org/2000/svg", P = segPolys(), digits = [], layoutKey = "";
-    function el(tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; }
-    function layout(hLen) {
-      svg.textContent = ""; digits = [];
-      var x = 0, groups = [[hLen, "tim"], [2, "min"], [2, "sek"]];
-      groups.forEach(function (gr, gi) {
-        var gx = x;
-        for (var i = 0; i < gr[0]; i++) {
-          var gEl = el("g", { transform: "translate(" + x + " 0) skewX(-7)" }), segs = {};
-          "abcdefg".split("").forEach(function (k) { var p = el("polygon", { "class": "s", points: P[k].join(" ") }); gEl.appendChild(p); segs[k] = p; });
-          svg.appendChild(gEl); digits.push({ segs: segs, ch: null }); x += 46;
-        }
-        var u = el("text", { "class": "led__unit", x: gx + (x - gx - 8) / 2, y: 84, "text-anchor": "middle" }); u.textContent = gr[1]; svg.appendChild(u);
-        if (gi < 2) { svg.appendChild(el("circle", { "class": "led__colon", cx: x + 4, cy: 21, r: 3.6 })); svg.appendChild(el("circle", { "class": "led__colon", cx: x + 1, cy: 45, r: 3.6 })); x += 22; }
-      });
-      svg.setAttribute("viewBox", "-6 -4 " + (x + 2) + " 92");
-    }
+    var setLed = ledFor(svg, ["tim", "min", "sek"]), lastMode = "";
     var target = null, lastMin = -1;
     function tick() {
       if (!target || target.end <= Date.now()) target = clockTarget(cfg);
@@ -474,14 +506,8 @@
       box.hidden = false;
       var left = Math.max(0, Math.floor((target.end - Date.now()) / 1000));
       var hh = Math.floor(left / 3600), mm = Math.floor(left / 60) % 60, ss = left % 60;
-      var str = (hh < 10 ? "0" : "") + hh + pad(mm) + pad(ss);
-      var key = String(str.length - 4) + target.mode;
-      if (key !== layoutKey) { layoutKey = key; layout(str.length - 4); label.textContent = target.label; }
-      digits.forEach(function (d, i) {
-        var ch = str[i]; if (ch === d.ch) return; d.ch = ch;
-        var on = SEG[ch];
-        for (var k in d.segs) d.segs[k].classList.toggle("on", on.indexOf(k) >= 0);
-      });
+      setLed((hh < 10 ? "0" : "") + hh + ":" + pad(mm) + ":" + pad(ss));
+      if (target.mode !== lastMode) { lastMode = target.mode; label.textContent = target.label; }
       if (mm !== lastMin) {
         lastMin = mm;
         screen.setAttribute("aria-label", target.label + " " + hh + " timmar och " + mm + " minuter");
