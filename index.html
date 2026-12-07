@@ -6,12 +6,18 @@
   <title>48H · Din landningssida, live på 48 timmar</title>
   <meta name="description" content="Landningssidor för grundare med deadline. Byggda för hand i en öppen kö och levererade på 48 timmar.">
   <meta property="og:title" content="48H · Din landningssida, live på 48 timmar">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://48h-chi.vercel.app/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Din landningssida, live på 48 timmar. En orange nedräkning står på 48:00:00.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:description" content="Byggd för hand i en öppen kö. Följ klockan tills sidan släpps.">
   <meta name="theme-color" content="#15100c">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315100c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff6a2b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Doto:ROND,wght@0..100,100..900&family=UnifrakturCook:wght@700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Doto:ROND,wght@100,900&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -117,7 +123,6 @@
       <div class="ambient ambient--soft ambient--right" aria-hidden="true"><i class="ambient__glow"></i></div>
       <div class="wrap">
         <div class="section__head">
-          <p class="chip">Ingen mall</p>
           <h2 id="unique-title"><span class="serif">Er sida.</span> <strong>Inte en mall.</strong></h2>
           <p class="section__lead">Snabbt betyder inte generiskt. Tiden går till att förstå ert varumärke, inte till att byta logga i en färdig mall.</p>
         </div>
@@ -348,7 +353,6 @@
       <div class="ambient ambient--soft" aria-hidden="true"><i class="ambient__glow"></i></div>
       <div class="wrap">
         <div class="section__head now-head">
-          <p class="chip">Kö</p>
           <div class="now-head__row">
             <h2 id="now-title"><span class="serif">Just nu</span> <strong>i kön.</strong></h2>
             <svg class="queue" viewBox="0 40 600 138" role="img" aria-label="Tecknade figurer står i kö till en foodtruck där sajter byggs">
@@ -428,7 +432,6 @@
     <section class="section" aria-labelledby="incl-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="chip">Vad du får</p>
           <h2 id="incl-title"><span class="serif">En sida.</span> <strong>Gjord ordentligt.</strong></h2>
         </div>
         <div class="incl">
@@ -465,7 +468,6 @@
       <div class="ambient ambient--soft ambient--right" aria-hidden="true"><i class="ambient__glow"></i></div>
       <div class="wrap">
         <div class="section__head">
-          <p class="chip">Pris</p>
           <h2 id="price-title"><span class="serif">Fast pris.</span> <strong>Fast tid.</strong></h2>
         </div>
         <div class="prices">
@@ -489,9 +491,8 @@
         <p class="price__fine">Boka med en bokningsavgift på <span data-deposit>3 000 kr</span> som dras av från priset. Resten betalas innan klockan startar. Tjänsten säljs till företag. Lanseringspriset gäller mot att vi får visa sidan som case, publicerat först efter er egen lansering. <a href="#case">Vad är ett case?</a> · <a href="#villkor">Avbokningsvillkor ↓</a></p>
         <article class="glass addon">
           <div class="addon__head">
-            <p class="chip">Tillägg</p>
             <h3><span class="serif">Lanserings</span><strong>paket</strong></h3>
-            <p class="muted">Allt runt sidan inför lanseringen. Levereras efter avtäckningen, så det påverkar inte klockan.</p>
+            <p class="muted">Ett tillägg till sidan: allt runt lanseringen. Levereras efter avtäckningen, så det påverkar inte klockan.</p>
           </div>
           <ul class="list list--yes addon__list">
             <li>8–10 lanseringsinlägg med text och bild i sidans design</li>
@@ -511,7 +512,6 @@
     <section class="section" id="arkiv" aria-labelledby="archive-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="chip">Arkiv</p>
           <h2 id="archive-title"><span class="serif">Levererat,</span> <strong>på klockan.</strong></h2>
         </div>
         <ul class="archive" data-archive>
@@ -524,7 +524,6 @@
     <section class="section" id="fragor" aria-labelledby="faq-title">
       <div class="wrap faq">
         <div class="section__head">
-          <p class="chip">Frågor</p>
           <h2 id="faq-title"><span class="serif">Klockans</span> <strong>regler.</strong></h2>
         </div>
         <div class="faq__list">
@@ -605,5 +604,6 @@
   </footer>
 
   <script src="/app.js" defer></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
